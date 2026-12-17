@@ -1,3 +1,30 @@
+// Initializes the Google Map and centers it on CSUN.
+async function initMap() {
+
+    // Load the Google Maps library.
+    const { Map } = await google.maps.importLibrary("maps");
+
+    // Define the approximate center of the CSUN campus.
+    const csun = {
+        lat: 34.2399,
+        lng: -118.5285
+    };
+
+    // Create the map inside the HTML element with the ID "map".
+    const map = new Map(document.getElementById("map"), {
+        center: csun,
+        zoom: 16,
+
+        // Prevent users from moving or zooming the map.
+        gestureHandling: "none", //	Prevents zooming and panning
+        disableDefaultUI: true, //	Removes default map controls
+        keyboardShortcuts: false //	Prevents keyboard navigation
+    });
+}
+
+// Initialize the map when the script runs.
+initMap();
+
 // Keep a reference to the same status area for every question.
 const feedback = document.getElementById("feedback");
 
