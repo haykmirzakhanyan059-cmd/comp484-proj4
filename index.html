@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSUN Campus Quiz</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+    key: "AIzaSyC5cE0qfcSj2oxJGyQp5iEFqHgjxowQIOU",
+    v: "weekly",
+    // Use the 'v' parameter to indicate the version to use (weekly, beta, alpha, etc.).
+    // Add other bootstrap parameters as needed, using camel case.
+  });
+</script>
+
+  <!-- defer lets the browser build the page before the script finds the buttons. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>CSUN <span>Campus Quiz</span></header>
+    <h1 id="question">Where is Jacaranda Hall?</h1>
+
+    <!-- Later, initialize Google Maps inside #map. Keep feedback outside
+         this element so the map can replace the placeholder safely. -->
+    <div id="map" aria-label="CSUN campus map">
+      <div class="placeholder">
+        <svg width="38" height="44" viewBox="0 0 38 44" fill="none"
+             stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="M19 41S4 26 4 17a15 15 0 1 1 30 0c0 9-15 24-15 24Z"/>
+          <circle cx="19" cy="17" r="5"/>
+        </svg>
+        <strong>CSUN campus map</strong>
+        <span>Map placeholder</span>
+      </div>
+    </div>
+
+    <!-- The status role lets screen readers announce a new answer. -->
+    <p id="feedback" role="status"></p>
+
+    <!-- Temporary controls for testing before the map is connected. -->
+    <div class="preview">
+      <strong>Preview feedback</strong>
+      <button id="correct" type="button">Correct</button>
+      <button id="wrong" type="button">Wrong</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </main>
+</body>
+</html>
